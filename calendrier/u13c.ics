@@ -52,6 +52,17 @@ DESCRIPTION:Championnat départemental U13\, journée 5. Allez les Tigres
 URL:https://hbchersin.fr/
 END:VEVENT
 BEGIN:VEVENT
+UID:u13c-j6@hbchersin.github.io
+DTSTAMP:20260101T000000Z
+SUMMARY:🤾 ASHB Carvin – HBC Hersin U13 C
+DTSTART:20261205T153000Z
+DTEND:20261205T173000Z
+LOCATION:Chez ASHB Carvin
+DESCRIPTION:Championnat départemental U13\, journée 6. Allez les Tigres 
+ ! Classement et résultats : https://hbchersin.fr/#championnat-u13c
+URL:https://hbchersin.fr/
+END:VEVENT
+BEGIN:VEVENT
 UID:u13c-j7@hbchersin.github.io
 DTSTAMP:20260101T000000Z
 SUMMARY:🤾 HBC Hersin U13 C – HBC Courrières

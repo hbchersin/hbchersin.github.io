@@ -52,6 +52,17 @@ DESCRIPTION:Championnat départemental U11\, journée 5. Allez les Tigres
 URL:https://hbchersin.fr/
 END:VEVENT
 BEGIN:VEVENT
+UID:u11-j6@hbchersin.github.io
+DTSTAMP:20260101T000000Z
+SUMMARY:🤾 HBC Nœux-les-Mines – HBC Hersin U11
+DTSTART:20261205T133000Z
+DTEND:20261205T153000Z
+LOCATION:Chez HBC Nœux-les-Mines
+DESCRIPTION:Championnat départemental U11\, journée 6. Allez les Tigres 
+ ! Classement et résultats : https://hbchersin.fr/#championnat-u11
+URL:https://hbchersin.fr/
+END:VEVENT
+BEGIN:VEVENT
 UID:u11-j7@hbchersin.github.io
 DTSTAMP:20260101T000000Z
 SUMMARY:🤾 HBC Hersin U11 – SO Calais HB 1
