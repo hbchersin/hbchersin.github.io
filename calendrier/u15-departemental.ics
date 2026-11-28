@@ -72,7 +72,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:u15-departemental-j7@hbchersin.github.io
 DTSTAMP:20260101T000000Z
-SUMMARY:🤾 Team Lensoise de Handball – HBC Hersin U15 Départemental
+SUMMARY:🤾 Team Lensoise de Handball – HBC Hersin U15 Départemental (
+ 20-47)
 DTSTART:20261128T173000Z
 DTEND:20261128T193000Z
 LOCATION:Chez Team Lensoise de Handball

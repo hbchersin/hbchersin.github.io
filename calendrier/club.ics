@@ -297,7 +297,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seniors-2-j7@hbchersin.github.io
 DTSTAMP:20260101T000000Z
-SUMMARY:🤾 HBC Hersin Seniors 2 – Compiègne HBC 2
+SUMMARY:🤾 HBC Hersin Seniors 2 – Compiègne HBC 2 (26-34)
 DTSTART:20261128T193000Z
 DTEND:20261128T213000Z
 LOCATION:Complexe Futura\, rue Romain Rolland\, 62530 Hersin-Coupigny
@@ -819,7 +819,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:u15-departemental-j7@hbchersin.github.io
 DTSTAMP:20260101T000000Z
-SUMMARY:🤾 Team Lensoise de Handball – HBC Hersin U15 Départemental
+SUMMARY:🤾 Team Lensoise de Handball – HBC Hersin U15 Départemental (
+ 20-47)
 DTSTART:20261128T173000Z
 DTEND:20261128T193000Z
 LOCATION:Chez Team Lensoise de Handball
@@ -864,7 +865,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:u13a-j5@hbchersin.github.io
 DTSTAMP:20260101T000000Z
-SUMMARY:🤾 HBC Hersin U13 A – Biache Vallée Scarpe
+SUMMARY:🤾 HBC Hersin U13 A – Biache Vallée Scarpe (41-13)
 DTSTART:20261128T143000Z
 DTEND:20261128T163000Z
 LOCATION:Salle Vivre\, rue Victor Hugo\, 62530 Hersin-Coupigny
@@ -996,7 +997,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:u13c-j5@hbchersin.github.io
 DTSTAMP:20260101T000000Z
-SUMMARY:🤾 HBC Hersin U13 C – HBC Bully-les-Mines
+SUMMARY:🤾 HBC Hersin U13 C – HBC Bully-les-Mines (18-20)
 DTSTART:20261128T154500Z
 DTEND:20261128T174500Z
 LOCATION:Salle Vivre\, rue Victor Hugo\, 62530 Hersin-Coupigny
@@ -1062,7 +1063,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:u11-j5@hbchersin.github.io
 DTSTAMP:20260101T000000Z
-SUMMARY:🤾 HBC Hersin U11 – HBC Bully-les-Mines
+SUMMARY:🤾 HBC Hersin U11 – HBC Bully-les-Mines (14-16)
 DTSTART:20261128T131500Z
 DTEND:20261128T151500Z
 LOCATION:Salle Vivre\, rue Victor Hugo\, 62530 Hersin-Coupigny
