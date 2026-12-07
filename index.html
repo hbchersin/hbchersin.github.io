@@ -124,6 +124,10 @@
   window.claude = { use: function (n) { return Promise.resolve(n === "db" ? db : n === "user" ? user : null); } };
 })();
 </script>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head>
+<body>
+</head><body>
 <title>HBC Hersin-Coupigny · Handball Club Hersin-Coupigny</title>
 <script>try { if (matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || /[?&]apercu=appli\b/.test(location.search) || (localStorage.getItem("hbch-equipes") || "").trim()) document.documentElement.classList.add("app-home", "app-wait"); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -646,6 +650,7 @@ h3.roster-group::after { content: ""; flex: 1; height: 1px; background: var(--li
 .lg-init { display: inline-grid; place-items: center; background: var(--bg); border: 1px solid var(--line); font: 800 11px var(--font-display); color: var(--muted); }
 @media (max-width: 520px) { .lg-match { grid-template-columns: 1fr auto; } .lg-when { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; gap: 8px; align-items: baseline; } .lg-side .lg-logo { display: none; } }
 .lg-table { overflow-x: auto; }
+.lg-prev-title { font-size: 17px; margin: 22px 0 8px; }
 .lg-table table { width: 100%; border-collapse: collapse; min-width: 640px; font-variant-numeric: tabular-nums; }
 .lg-table th, .lg-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: center; }
 .lg-table thead th { font: 700 12px var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -1819,8 +1824,7 @@ html.tz-open,html.tz-open body{overflow:hidden}
 .tz.go .tz-again{animation:tz-fade .4s 15.813s both}
 @media (prefers-reduced-motion:reduce){.tz .tz-stage *{animation:none!important} .tz .scene,.tz .word,.tz .ph{opacity:0!important} .tz .s6,.tz .p10{opacity:1!important} .tz .s6 *,.tz .top{opacity:1!important} .tz .wipe,.tz .slash{display:none} .tz-play{animation:none}}
 </style>
-</head>
-<body>
+
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="top">
@@ -2469,7 +2473,7 @@ const TEAMS = [
   { id: "u18-region", cat: "u18", group: "U15 et U18", name: "U18 Région", big: "U18", suffix: "Région", lvl: "Région", tags: ["Masculin"], staff: ["Thomas Verheylesonne", "Raphaël Vérité", "Cyprien Lemoine", "Maxime Pillot"],
     comp: "Championnat U18 masculin", tier: 2, url: FF + "regional/championnat-u18-masculin-32528/poule-191013/" },
   { id: "u18-departemental", badge: "entente", cat: "u18", group: "U15 et U18", name: "U18 Départemental", big: "U18", suffix: "Départemental", lvl: "Département", note: "Entente Béthune / Hersin", tags: ["Masculin"], staff: ["Entraîneurs de Béthune"],
-    comp: "U18 masculins", tier: 1, url: FF + "departemental/u18m-masculins-33236/poule-196243/", away: "Horaires auprès du club." },
+    comp: "U18 masculins", tier: 1, url: FF + "departemental/barrage-inter-bassins-u18m-33870/poule-202318/", away: "Horaires auprès du club." },
   { id: "u18-france", badge: "alliance", cat: "u18", group: "U15 et U18", name: "U18 France", big: "U18", suffix: "France", lvl: "National", note: "Alliance Artois : Billy-Montigny, Hersin, Carvin, Bully-les-Mines", tags: ["Masculin"], staff: ["Entraîneurs de Billy-Montigny"],
     comp: "U18 masculins, championnat de France", tier: 3, url: FF + "national/u18-masculins-2026-2027-32522/poule-190986/", away: "Entraînements à Billy-Montigny." },
   { id: "seniors-1", cat: "sen", group: "Seniors et loisirs", name: "Seniors 1", big: "Seniors", suffix: "Prénationale", lvl: "Prénationale", tags: ["Masculin"], staff: ["Bruno Suel", "Maxime Lecocq", "Nicolas Fontaine", "Mathieu Hainaut"],
@@ -3421,7 +3425,7 @@ function scoreCard(it) {
   const rowUs = `<label class="sc-row us"><span>HBCH</span><input type="number" min="0" max="99" inputmode="numeric" id="sc-${key}-nous" value="${played ? esc(m.nous) : ""}" aria-label="Buts du HBCH"></label>`;
   const rowThem = `<label class="sc-row"><span>${esc(m.adv)}</span><input type="number" min="0" max="99" inputmode="numeric" id="sc-${key}-eux" value="${played ? esc(m.eux) : ""}" aria-label="Buts de ${esc(m.adv)}"></label>`;
   return `<li class="sc${played ? " done" : ""}" data-sc="${key}">
-    <div class="sc-meta"><b>${esc(t?.name || id)}</b><span>${m.j ? `J${esc(m.j)} · ` : ""}${fmtMatchDate(m.date)} · ${m.dom ? "Domicile" : "Extérieur"}</span></div>
+    <div class="sc-meta"><b>${esc(t?.name || id)}</b><span>${m.j ? `${esc(jLab(m))} · ` : ""}${fmtMatchDate(m.date)} · ${m.dom ? "Domicile" : "Extérieur"}</span></div>
     ${m.dom ? rowUs + rowThem : rowThem + rowUs}
     ${hasTable ? `<label class="check"><input type="checkbox" id="sc-${key}-cl" checked> Mettre à jour le classement</label>` : ""}
     <div class="sc-actions"><button type="button" data-sc-save="${key}">${played ? "Corriger le score" : "Valider le score"}</button><span class="sc-status${scoreMsg[key] ? " ok" : ""}" id="sc-${key}-st" role="status">${esc(scoreMsg[key] || "")}</span></div>
@@ -3595,7 +3599,7 @@ function matchEvent(teamId, m) {
   const v = homeVenue(teamId, m.adv, m.salle) || "";
   const lieu = m.dom ? (VENUE_ADDR[v] || (v ? v.replace(/^à /, "") : "Hersin-Coupigny")) : `Chez ${m.adv}`;
   return { titre: `🤾 ${m.dom ? `${us} – ${m.adv}` : `${m.adv} – ${us}`}`, debut: m.date.length > 10 ? m.date.slice(0, 16) : m.date.slice(0, 10), lieu,
-    details: `${t.comp || ""}${m.j ? `, journée ${m.j}` : ""}. Allez les Tigres !`, ics: m.j ? `calendrier/match/${teamId}-j${m.j}.ics` : "" };
+    details: `${t.comp || ""}${m.j ? (m.phase ? `, ${m.phase.toLowerCase()} journée ${m.jp || m.j}` : `, journée ${m.j}`) : ""}. Allez les Tigres !`, ics: m.j ? `calendrier/match/${teamId}-j${m.j}.ics` : "" };
 }
 // Ferme les menus « agenda » ouverts quand on clique ailleurs
 document.addEventListener("click", e => { document.querySelectorAll("details.cal-add[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
@@ -3605,11 +3609,23 @@ let leagueTeam = null;
 function matchRow(m) {
   const done = isPlayed(m), o = done ? outcomeOf(m) : "";
   return `<li class="lg-match${done ? " played" : ""}">
-    <div class="lg-when"><b>J${esc(m.j)}</b><span>${esc(fmtMatchDate(m.date))}</span>${leagueTeam && galOf(`${leagueTeam}-j${m.j}`) ? `<a class="lg-photos" href="#photos-${esc(leagueTeam)}-j${esc(m.j)}" aria-label="Photos du match contre ${esc(m.adv)}">📸 Photos</a>` : ""}</div>
+    <div class="lg-when"><b>${esc(jLab(m))}</b><span>${esc(fmtMatchDate(m.date))}</span>${leagueTeam && galOf(`${leagueTeam}-j${m.j}`) ? `<a class="lg-photos" href="#photos-${esc(leagueTeam)}-j${esc(m.j)}" aria-label="Photos du match contre ${esc(m.adv)}">📸 Photos</a>` : ""}</div>
     <div class="lg-opp"><span class="lg-venue ${m.dom ? "dom" : "ext"}" title="${m.dom ? "À domicile" : "À l'extérieur"}">${m.dom ? "Dom." : "Ext."}</span>${badge(m.adv, false)}<span class="lg-opp-name">${esc(m.adv)}</span></div>
     ${done ? `<span class="lg-score" aria-label="HBCH ${esc(m.nous)}, ${esc(m.adv)} ${m.forfait ? "forfait" : esc(m.eux)}" title="${m.forfait ? "Victoire par forfait" : ""}"><b class="us">${esc(m.nous)}</b><i>–</i><b>${m.forfait ? "FO" : esc(m.eux)}</b></span>
       <span class="lg-res ${o}" title="${OUTCOME_LABEL[o]}">${o}</span>` : `<span class="lg-score todo">à venir</span>${leagueTeam && m.date ? calButton(matchEvent(leagueTeam, m), true) : "<span></span>"}`}
   </li>`;
+}
+// Journée affichée : « J3 », ou pour une 2e phase (barrage…) « Barrage J1 » (numéro dans la phase)
+const jLab = m => m.phase ? `${m.phase} J${m.jp || m.j}` : `J${m.j}`;
+// Classement final de la phase précédente (2e phase en cours : barrage…), sous le classement actuel
+function prevPhaseTable(P) {
+  if (!P || !(P.classement || []).length) return "";
+  const t = sortStandings(P.classement), zones = P.zones || [], zoneOf = pos => zones.findIndex(z => pos >= z.de && pos <= z.a);
+  return `<h3 class="lg-prev-title">${esc(P.titre || "Phase précédente")} · classement final</h3>
+    <div class="lg-table" tabindex="0" role="region" aria-label="Classement final de la phase précédente (faites défiler horizontalement)"><table>
+      <thead><tr><th scope="col">Pos.</th><th scope="col">Club</th><th scope="col">Pts</th><th scope="col">J</th><th scope="col">G</th><th scope="col">N</th><th scope="col">P</th><th scope="col">Diff.</th>${zones.length ? `<th scope="col">${esc(P.zonesTitre || "Qualification")}</th>` : ""}</tr></thead>
+      <tbody>${t.map((r, i) => `<tr class="${r.nous ? "us" : ""}"><td>${i + 1}</td><th scope="row"><span class="lg-club">${badge(r.club, r.nous)}${esc(r.club)}</span></th><td class="pts">${r.pts}</td><td>${r.j ?? ""}</td><td>${r.g ?? ""}</td><td>${r.n ?? ""}</td><td>${r.p ?? ""}</td><td>${(r.bp ?? 0) - (r.bc ?? 0) > 0 ? "+" : ""}${(r.bp ?? 0) - (r.bc ?? 0)}</td>${zones.length ? `<td>${zoneOf(i + 1) >= 0 ? `<span class="zone-chip z${zoneOf(i + 1)}">${esc(zones[zoneOf(i + 1)].label)}</span>` : ""}</td>` : ""}</tr>`).join("")}</tbody>
+    </table></div>`;
 }
 function renderLeague(el, id) {
   const L = LEAGUE[id], t = byId[id];
@@ -3639,11 +3655,11 @@ function renderLeague(el, id) {
         <div><dt>Différence</dt><dd>${ours.bp - ours.bc > 0 ? "+" : ""}${ours.bp - ours.bc}<small class="lg-under">${ours.bp} buts pour · ${ours.bc} contre</small></dd></div>
         ${zones.length && zoneOf(rank) >= 0 ? `<div><dt>${esc(L.zonesTitre || "Qualification")}</dt><dd class="lg-zone-dd"><span class="zone-chip z${zoneOf(rank)}">${esc(zones[zoneOf(rank)].label)}</span><small class="lg-under">si le classement reste ainsi</small></dd></div>` : ""}
         <div><dt>Attaque · défense</dt><dd class="lg-ad">${ordinal(adRank(table, ours, "bp"))}<small>attaque</small> ${ordinal(adRank(table, ours, "bc"))}<small>défense</small></dd></div>
-        <div><dt>Forme</dt><dd class="lg-form">${form.length ? form.map(m => `<span class="lg-res ${outcomeOf(m)}" title="J${esc(m.j)} : ${OUTCOME_LABEL[outcomeOf(m)]}">${outcomeOf(m)}</span>`).join("") : "–"}</dd></div>
+        <div><dt>Forme</dt><dd class="lg-form">${form.length ? form.map(m => `<span class="lg-res ${outcomeOf(m)}" title="${esc(jLab(m))} : ${OUTCOME_LABEL[outcomeOf(m)]}">${outcomeOf(m)}</span>`).join("") : "–"}</dd></div>
       </dl>
     </div>` : ""}
     ${next ? `<div class="lg-next">
-      <p class="eyebrow">Prochain match · Journée ${esc(next.j)}</p>
+      <p class="eyebrow">Prochain match · ${next.phase ? `${esc(next.phase)} · journée ${esc(next.jp || next.j)}` : `Journée ${esc(next.j)}`}</p>
       <div class="lg-next-teams">
         <span class="lg-next-side">${badge(next.dom ? ourName : next.adv, next.dom)}<b>${esc(next.dom ? ourName : next.adv)}</b></span>
         <span class="lg-next-vs">VS</span>
@@ -3665,6 +3681,7 @@ function renderLeague(el, id) {
       </table></div>
       ${zones.length ? `<p class="sub" style="font-size:14px">${esc(L.zonesNote || "")}</p>` : ""}
       <p class="sub" style="font-size:14px">Victoire 3 pts · nul 2 pts · défaite 1 pt. Les données officielles font foi sur le site de la FFHandball.</p>
+      ${prevPhaseTable(L.phasePrecedente)}
     </div>
     <div class="card lg-panel" role="tabpanel" id="lg-panel-${id}-attaque" aria-labelledby="lg-tab-${id}-attaque"${tab === "attaque" ? "" : " hidden"}>
       ${attackDefense(table)}
@@ -3873,7 +3890,7 @@ function renderResultsPage() {
     const score = done ? `<span class="wr-score ${o}" aria-label="${OUTCOME_LABEL[o]} ${esc(m.nous)} à ${m.forfait ? "forfait" : esc(m.eux)}">${home ? `${esc(m.nous)}<i>–</i>${m.forfait ? "FO" : esc(m.eux)}` : `${m.forfait ? "FO" : esc(m.eux)}<i>–</i>${esc(m.nous)}`}</span>`
       : `<span class="wr-score todo">${hhmm(m.when)}</span>`;
     return `<li><a class="wr-card ${o}" href="${matchHref(m)}">
-      <span class="wr-head"><b>${esc(teamLabel(m.t))}</b><span>${esc(m.t.comp || "")}${m.j ? ` · J${esc(m.j)}` : m.tour ? ` · ${esc(m.tour)}` : ""}</span>${done ? `<span class="lg-res ${o}" title="${OUTCOME_LABEL[o]}">${o}</span>` : `<span class="wr-soon">À venir</span>`}</span>
+      <span class="wr-head"><b>${esc(teamLabel(m.t))}</b><span>${esc(m.t.comp || "")}${m.j ? ` · ${esc(jLab(m))}` : m.tour ? ` · ${esc(m.tour)}` : ""}</span>${done ? `<span class="lg-res ${o}" title="${OUTCOME_LABEL[o]}">${o}</span>` : `<span class="wr-soon">À venir</span>`}</span>
       <span class="wr-duel">${home ? us : them}${score}${home ? them : us}</span>
       <span class="wr-foot">${esc(venueTag(m.t.id, m.dom, m.adv, m.salle))}${done ? ` · ${hhmm(m.when)}` : ""}${done && m.mt && m.mt.length === 2 ? ` · mi-temps ${home ? `${m.mt[0]}-${m.mt[1]}` : `${m.mt[1]}-${m.mt[0]}`}` : ""}</span>
     </a></li>`;
@@ -3961,7 +3978,7 @@ function renderSaisons() {
       const table = sortStandings(a.classement || []), ours = table.find(r => r.nous), pos = ours ? table.indexOf(ours) + 1 : null;
       const played = (a.matchs || []).filter(isPlayed);
       const rec = ours ? `${ours.g} V · ${ours.n} N · ${ours.p} D · ${ours.bp}–${ours.bc}` : "";
-      const res = m => `<li><span class="lg-res ${outcomeOf(m)}">${outcomeOf(m)}</span><span>${m.tour ? esc(m.tour) : "J" + esc(m.j)} · ${m.dom ? "contre" : "à"} ${esc(m.adv)}</span><b>${esc(m.nous)}–${m.forfait ? "FO" : esc(m.eux)}</b></li>`;
+      const res = m => `<li><span class="lg-res ${outcomeOf(m)}">${outcomeOf(m)}</span><span>${m.tour ? esc(m.tour) : esc(jLab(m))} · ${m.dom ? "contre" : "à"} ${esc(m.adv)}</span><b>${esc(m.nous)}–${m.forfait ? "FO" : esc(m.eux)}</b></li>`;
       return `<article class="ss-a"><h3><span>${esc(t.name)}</span>${pos ? `<b>${ordinal(pos)}</b>` : ""}</h3>
         <p class="ss-sub">${esc(a.titre || "")}${ours ? ` · ${plural(ours.pts, "pt")} · ${table.length} équipes` : ""}</p>
         ${rec ? `<p class="ss-rec">${rec}</p>` : ""}
@@ -3984,7 +4001,7 @@ function calSheet(id) {
   const line = m => {
     const played = isPlayed(m), o = played ? outcomeOf(m) : "", home = m.dom;
     const where = home ? (playsInHersin(id, true, m.adv, m.salle) ? (SALLES[m.salle] ? SALLES[m.salle].replace("salle ", "") : "Domicile") : venueTag(id, true, m.adv, m.salle)) : "Extérieur";
-    return `<tr class="${home ? "dom" : ""}"><td>${m.cup ? "Coupe" : "J" + esc(m.j)}</td><td>${esc(day(m.when))}</td><td>${m.when && m.date.length > 10 ? hhmm(m.when) : ""}</td><td>${esc(where)}</td>
+    return `<tr class="${home ? "dom" : ""}"><td>${m.cup ? "Coupe" : esc(jLab(m))}</td><td>${esc(day(m.when))}</td><td>${m.when && m.date.length > 10 ? hhmm(m.when) : ""}</td><td>${esc(where)}</td>
       <td><span class="cs-adv">${clubLogo(m.adv) ? `<img src="${clubLogo(m.adv)}" alt="">` : ""}${esc(m.adv)}${m.cup ? ` <small>(${esc(m.tour)})</small>` : ""}</span></td>
       <td class="cs-sc">${played ? `${m.dom ? `${esc(m.nous)}–${m.forfait ? "FO" : esc(m.eux)}` : `${m.forfait ? "FO" : esc(m.eux)}–${esc(m.nous)}`}<span class="cs-res ${o}">${o}</span>` : ""}</td></tr>`;
   };
@@ -4751,7 +4768,7 @@ function mcCard(id) {
   const when = d => `${d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })}${d.getHours() ? " · " + hhmm(d) : ""}`;
   return `<li class="mc-card">
     <a class="mc-top" href="#${esc(id)}"><img src="${teamLogo(t)}" alt=""><span><b>${esc(t.name)}</b><small>${ours ? `<strong>${ordinal(table.indexOf(ours) + 1)}</strong> sur ${table.length} · ${ours.pts} pts` : esc(t.comp || t.lvl || "")}</small></span></a>
-    ${last ? `<a class="mc-row" href="${matchHref(last)}"><span class="k">Dernier</span><span class="v"><b>${esc(score(last))}</b><span>${esc(last.t.cup ? last.tour : "J" + last.j)} · ${esc(longDate(last.date))}</span></span><span class="mc-res ${outcomeOf(last)}" title="${OUTCOME_LABEL[outcomeOf(last)]}">${outcomeOf(last)}</span></a>` : ""}
+    ${last ? `<a class="mc-row" href="${matchHref(last)}"><span class="k">Dernier</span><span class="v"><b>${esc(score(last))}</b><span>${esc(last.t.cup ? last.tour : jLab(last))} · ${esc(longDate(last.date))}</span></span><span class="mc-res ${outcomeOf(last)}" title="${OUTCOME_LABEL[outcomeOf(last)]}">${outcomeOf(last)}</span></a>` : ""}
     ${next ? `<a class="mc-row" href="${matchHref(next)}"><span class="k">Prochain</span><span class="v"><b>${next.dom ? "vs" : "à"} ${esc(next.adv)}</b><span>${next.dom ? "À domicile" : "À l'extérieur"}${next.t.cup ? " · " + esc(next.tour) : ""}</span></span><span class="mc-when">${esc(when(next.when))}</span></a>` : `<div class="mc-row"><span class="k">Prochain</span><span class="v"><span>Pas de match programmé pour l'instant</span></span><span></span></div>`}
     <div class="mc-links">${t.url ? `<a href="#championnat-${esc(id)}">Classement</a>` : ""}<a href="#${esc(id)}">L'équipe</a>${albums ? `<a href="#photos-equipe-${esc(gid)}">📸 ${albums}</a>` : ""}</div>
   </li>`;
@@ -5172,5 +5189,6 @@ $("#copy-mail").addEventListener("click", e => {
 })();
 </script>
 
+</body></html>
 </body>
 </html>

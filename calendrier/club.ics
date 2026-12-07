@@ -659,6 +659,32 @@ DESCRIPTION:Championnat départemental U18 (Entente Béthune / Hersin)\, j
 URL:https://hbchersin.fr/
 END:VEVENT
 BEGIN:VEVENT
+UID:u18-departemental-j6@hbchersin.github.io
+DTSTAMP:20260101T000000Z
+SUMMARY:🤾 HBC Hersin U18 Départemental – AMS Handball Achicourt (36-
+ 35)
+DTSTART:20261206T100000Z
+DTEND:20261206T120000Z
+LOCATION:À domicile\, Béthune
+DESCRIPTION:Championnat départemental U18 (Entente Béthune / Hersin)\, b
+ arrage journée 1. Allez les Tigres ! Classement et résultats : https://h
+ bchersin.fr/#championnat-u18-departemental
+URL:https://hbchersin.fr/
+END:VEVENT
+BEGIN:VEVENT
+UID:u18-departemental-j7@hbchersin.github.io
+DTSTAMP:20260101T000000Z
+SUMMARY:🤾 Handball Biache Vallée Scarpe – HBC Hersin U18 Départemen
+ tal
+DTSTART:20261213T101500Z
+DTEND:20261213T121500Z
+LOCATION:Chez Handball Biache Vallée Scarpe
+DESCRIPTION:Championnat départemental U18 (Entente Béthune / Hersin)\, b
+ arrage journée 2. Allez les Tigres ! Classement et résultats : https://h
+ bchersin.fr/#championnat-u18-departemental
+URL:https://hbchersin.fr/
+END:VEVENT
+BEGIN:VEVENT
 UID:u15-region-j1@hbchersin.github.io
 DTSTAMP:20260101T000000Z
 SUMMARY:🤾 HBC Hersin U15 Région – AS Neuilly-en-Thelle (34-44)
