@@ -858,6 +858,19 @@ DESCRIPTION:Championnat départemental U15 (Entente Béthune / Hersin)\, j
 URL:https://hbchersin.fr/
 END:VEVENT
 BEGIN:VEVENT
+UID:u15-departemental-j8@hbchersin.github.io
+DTSTAMP:20260101T000000Z
+SUMMARY:🤾 HBC Hersin U15 Départemental – Handball Longuenesse Maille
+ bois
+DTSTART:20261212T163000Z
+DTEND:20261212T183000Z
+LOCATION:À domicile\, Béthune
+DESCRIPTION:Championnat départemental U15 (Entente Béthune / Hersin)\, b
+ arrage journée 1. Allez les Tigres ! Classement et résultats : https://h
+ bchersin.fr/#championnat-u15-departemental
+URL:https://hbchersin.fr/
+END:VEVENT
+BEGIN:VEVENT
 UID:u13a-j2@hbchersin.github.io
 DTSTAMP:20260101T000000Z
 SUMMARY:🤾 HBC Hersin U13 A – Association Boulonnaise HB 2 (10-0)
