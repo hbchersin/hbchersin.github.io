@@ -320,7 +320,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seniors-2-j9@hbchersin.github.io
 DTSTAMP:20260101T000000Z
-SUMMARY:🤾 HBC Hersin Seniors 2 – Entente Sud Oise HBC Senlis B
+SUMMARY:🤾 HBC Hersin Seniors 2 – Entente Sud Oise HBC Senlis B (40-30
+ )
 DTSTART:20261212T193000Z
 DTEND:20261212T213000Z
 LOCATION:Complexe Futura\, rue Romain Rolland\, 62530 Hersin-Coupigny
