@@ -221,12 +221,23 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cdf-seniors-2e-tour@hbchersin.github.io
 DTSTAMP:20260101T000000Z
-SUMMARY:🤾 HBC Hersin Seniors – HBC Bully les Mines
+SUMMARY:🤾 HBC Hersin Seniors – HBC Bully les Mines (33-20)
 DTSTART:20261122T160000Z
 DTEND:20261122T180000Z
 LOCATION:Complexe Futura\, rue Romain Rolland\, 62530 Hersin-Coupigny
 DESCRIPTION:Coupe de France régionale · 2e tour. Allez les Tigres ! Clas
  sement et résultats : https://hbchersin.fr/#championnat-seniors-1
+URL:https://hbchersin.fr/
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-seniors-tournoi-26@hbchersin.github.io
+DTSTAMP:20260101T000000Z
+SUMMARY:🤾 HBC Wambrechies – HBC Hersin Seniors
+DTSTART:20261220T123000Z
+DTEND:20261220T143000Z
+LOCATION:Chez HBC Wambrechies
+DESCRIPTION:Coupe de France régionale · Tournoi 26. Allez les Tigres ! C
+ lassement et résultats : https://hbchersin.fr/#championnat-seniors-1
 URL:https://hbchersin.fr/
 END:VEVENT
 BEGIN:VEVENT
@@ -868,6 +879,19 @@ DTEND:20261212T183000Z
 LOCATION:À domicile\, Béthune
 DESCRIPTION:Championnat départemental U15 (Entente Béthune / Hersin)\, b
  arrage journée 1. Allez les Tigres ! Classement et résultats : https://h
+ bchersin.fr/#championnat-u15-departemental
+URL:https://hbchersin.fr/
+END:VEVENT
+BEGIN:VEVENT
+UID:u15-departemental-j9@hbchersin.github.io
+DTSTAMP:20260101T000000Z
+SUMMARY:🤾 HBC Hersin U15 Départemental – Association Boulonnaise de 
+ Handball
+DTSTART:20261219T130000Z
+DTEND:20261219T150000Z
+LOCATION:À domicile\, Béthune
+DESCRIPTION:Championnat départemental U15 (Entente Béthune / Hersin)\, b
+ arrage journée 2. Allez les Tigres ! Classement et résultats : https://h
  bchersin.fr/#championnat-u15-departemental
 URL:https://hbchersin.fr/
 END:VEVENT
