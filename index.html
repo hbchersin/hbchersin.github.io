@@ -3752,10 +3752,10 @@ function renderCup(el, id) {
       ? `<div class="cup-score"><b><span class="${m.dom ? "us" : ""}">${esc(m.dom ? m.nous : (m.forfait ? "FO" : m.eux))}</span>–<span class="${m.dom ? "" : "us"}">${esc(m.dom ? (m.forfait ? "FO" : m.eux) : m.nous)}</span></b>${m.mt ? `<small>Mi-temps ${esc(m.dom ? m.mt[0] : m.mt[1])}–${esc(m.dom ? m.mt[1] : m.mt[0])}</small>` : ""}</div>`
       : `<div class="cup-score"><span class="cup-time">${m.date && m.date.length > 10 ? hhmm(new Date(m.date)) : "—"}</span></div>`;
     const body = `<div class="cup-match" aria-label="${esc(m.tour)} : ${m.dom ? "HBC Hersin contre " + m.adv : m.adv + " contre HBC Hersin"}${played ? `, ${m.nous} à ${m.eux} pour Hersin` : ""}">${m.dom ? us + mid + them : them.replace("cup-team r", "cup-team") + mid + us.replace('class="cup-team"', 'class="cup-team r"')}</div>
-      <p class="cup-meta">${esc(longDate(m.date))}${m.date.length > 10 ? ` à ${hhmm(new Date(m.date))}` : ""} · ${esc(m.dom ? venueOf(L.equipe, m.dom, m.adv, m.salle) : "chez " + m.adv)}</p>
-      ${played ? `<span class="cup-res${won ? "" : " out"}">${won ? (m.forfait ? "Qualifiés · victoire par forfait" : "Qualifiés pour le tour suivant") : "Éliminés"}</span>` : ""}
+      <p class="cup-meta">${esc(longDate(m.date))}${m.date.length > 10 ? ` à ${hhmm(new Date(m.date))}` : ""} · ${esc(m.tournoi && m.lieu?.ville ? `tournoi à ${m.lieu.ville}${m.lieu.nom ? `, salle ${m.lieu.nom}` : ""}` : m.dom ? venueOf(L.equipe, m.dom, m.adv, m.salle) : "chez " + m.adv)}</p>
+      ${played && !m.tournoi ? `<span class="cup-res${won ? "" : " out"}">${won ? (m.forfait ? "Qualifiés · victoire par forfait" : "Qualifiés pour le tour suivant") : "Éliminés"}</span>` : ""}
       ${galOf("cdf-" + slugify(m.tour)) ? `<a class="cup-photos" href="#photos-cdf-${esc(slugify(m.tour))}">📸 Les photos du match <span aria-hidden="true">→</span></a>` : ""}`;
-    return step(played ? (won ? "won" : "lost") : "next", played ? (won ? "✓" : "✕") : i + 1, m.tour, played ? (won ? "Victoire" : "Défaite") : "À venir", body);
+    return step(played ? (won ? "won" : "lost") : "next", played ? (won ? "✓" : "✕") : i + 1, m.tournoi ? `${m.tour} · tournoi` : m.tour, played ? (won ? "Victoire" : "Défaite") : "À venir", body);
   });
   const p = L.prochain;
   const fmtD = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });

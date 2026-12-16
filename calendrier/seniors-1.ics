@@ -230,14 +230,25 @@ DESCRIPTION:Coupe de France régionale · 2e tour. Allez les Tigres ! Clas
 URL:https://hbchersin.fr/
 END:VEVENT
 BEGIN:VEVENT
-UID:cdf-seniors-tournoi-26@hbchersin.github.io
+UID:cdf-seniors-3e-tour@hbchersin.github.io
 DTSTAMP:20260101T000000Z
 SUMMARY:🤾 HBC Wambrechies – HBC Hersin Seniors
 DTSTART:20261220T123000Z
 DTEND:20261220T143000Z
 LOCATION:Chez HBC Wambrechies
-DESCRIPTION:Coupe de France régionale · Tournoi 26. Allez les Tigres ! C
- lassement et résultats : https://hbchersin.fr/#championnat-seniors-1
+DESCRIPTION:Coupe de France régionale · 3e tour. Allez les Tigres ! Clas
+ sement et résultats : https://hbchersin.fr/#championnat-seniors-1
+URL:https://hbchersin.fr/
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-seniors-3e-tour@hbchersin.github.io
+DTSTAMP:20260101T000000Z
+SUMMARY:🤾 AMS Handball Achicourt – HBC Hersin Seniors
+DTSTART:20261220T140000Z
+DTEND:20261220T160000Z
+LOCATION:Chez AMS Handball Achicourt
+DESCRIPTION:Coupe de France régionale · 3e tour. Allez les Tigres ! Clas
+ sement et résultats : https://hbchersin.fr/#championnat-seniors-1
 URL:https://hbchersin.fr/
 END:VEVENT
 END:VCALENDAR
