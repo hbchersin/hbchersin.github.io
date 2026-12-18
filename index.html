@@ -1687,7 +1687,9 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--night-line); pa
 .app-home .news-home { padding-block: 22px; }
 .app-home .news-head { margin-bottom: 12px; }
 .app-home .news-home h2 { font-size: 26px; }
-.app-home .news-home .news-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 4px; }
+.app-home .news-home .news-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 4px; position: relative; }
+/* Filet de sécurité : rien ne doit élargir la page au-delà de l'écran (on ne peut pas « sortir du cadre » sur téléphone) */
+html, body { overflow-x: clip; }
 .app-home .news-home .news { flex: 0 0 min(84%, 340px); scroll-snap-align: start; }
 .app-home .news-home .news-photo { aspect-ratio: 16 / 8; }
 .app-home .news-home .news h3 { font-size: 19px; }
