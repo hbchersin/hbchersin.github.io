@@ -1823,6 +1823,20 @@ html.tz-open,html.tz-open body{overflow:hidden}
 .tz .top img{width:30px;height:30px} .tz .top em{color:#e7337d;font-style:normal}
 .tz.go .tz-again{animation:tz-fade .4s 15.813s both}
 @media (prefers-reduced-motion:reduce){.tz .tz-stage *{animation:none!important} .tz .scene,.tz .word,.tz .ph{opacity:0!important} .tz .s6,.tz .p10{opacity:1!important} .tz .s6 *,.tz .top{opacity:1!important} .tz .wipe,.tz .slash{display:none} .tz-play{animation:none}}
+/* ----- Mode Noël : du 1er au 25 décembre (classe « noel » posée automatiquement selon la date) ----- */
+.noel header.top { border-bottom: 0; }
+.noel header.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px;
+  background: repeating-linear-gradient(135deg, var(--rose) 0 10px, #fff 10px 20px); }
+.noel .brand { position: relative; }
+.noel .brand::before { content: ""; position: absolute; left: 5px; top: -9px; width: 30px; height: 26px; transform: rotate(-14deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M5 25C9 12 20 3 33 6c-4 4-5 10-3 17z' fill='%23d62839'/%3E%3Cpath d='M15 10c5-3 11-5 17-4' stroke='%23a51d2c' stroke-width='2' fill='none'/%3E%3Crect x='2' y='21' width='31' height='9' rx='4.5' fill='%23fff'/%3E%3Ccircle cx='34' cy='7' r='4.5' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
+.noel-band { background: var(--night); color: var(--on-night); text-align: center; font-weight: 700; font-size: 14px; padding: 9px 16px 7px; }
+.noel-band b { color: var(--rose); }
+.noel-snow { position: fixed; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+.noel-snow i { position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .85;
+  box-shadow: 0 0 3px rgba(0,0,0,.25); animation: noel-fall var(--d) linear var(--w) infinite; }
+@keyframes noel-fall { to { transform: translate(var(--x), 105vh); } }
+@media (prefers-reduced-motion: reduce) { .noel-snow { display: none; } }
 </style>
 
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -2558,6 +2572,16 @@ for (const [room, el] of [["Futura", "#v-futura"], ["Vivre", "#v-vivre"]]) {
   $(el).innerHTML = ids.map(id => `<li><a class="tag" style="text-decoration:none" href="#${id}">${esc(byId[id].name)}</a></li>`).join("");
 }
 document.querySelectorAll("[data-socials]").forEach(el => el.innerHTML = SOCIALS);
+// Mode Noël : du 1er au 25 décembre, chaque année ; s'éteint tout seul le 26
+if ((d => d.getMonth() === 11 && d.getDate() <= 25)(new Date())) {
+  document.documentElement.classList.add("noel");
+  const band = document.createElement("p"); band.className = "noel-band";
+  band.innerHTML = "🎄 Joyeux Noël et bonnes fêtes à toute la famille des <b>Tigres</b> ! 🐯";
+  $("header.top").after(band);
+  const snow = document.createElement("div"); snow.className = "noel-snow"; snow.setAttribute("aria-hidden", "true");
+  snow.innerHTML = Array.from({ length: 28 }, () => `<i style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(3 + Math.random() * 4).toFixed(1)}px;--d:${(9 + Math.random() * 9).toFixed(1)}s;--w:-${(Math.random() * 18).toFixed(1)}s;--x:${(Math.random() * 60 - 30).toFixed(0)}px"></i>`).join("");
+  document.body.append(snow);
+}
 
 /* ----- Page d'une équipe ----- */
 function renderTeam(t) {
