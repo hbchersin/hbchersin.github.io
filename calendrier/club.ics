@@ -897,7 +897,7 @@ BEGIN:VEVENT
 UID:u15-departemental-j9@hbchersin.github.io
 DTSTAMP:20260101T000000Z
 SUMMARY:🤾 HBC Hersin U15 Départemental – Association Boulonnaise de 
- Handball
+ Handball (40-39)
 DTSTART:20261219T130000Z
 DTEND:20261219T150000Z
 LOCATION:À domicile\, Béthune
@@ -1162,7 +1162,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:u11-j7@hbchersin.github.io
 DTSTAMP:20260101T000000Z
-SUMMARY:🤾 HBC Hersin U11 – SO Calais HB 1
+SUMMARY:🤾 HBC Hersin U11 – SO Calais HB 1 (14-27)
 DTSTART:20261219T133000Z
 DTEND:20261219T153000Z
 LOCATION:Complexe Futura\, rue Romain Rolland\, 62530 Hersin-Coupigny
