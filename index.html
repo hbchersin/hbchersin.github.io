@@ -1839,6 +1839,13 @@ html.tz-open,html.tz-open body{overflow:hidden}
   box-shadow: 0 0 3px rgba(0,0,0,.25); animation: noel-fall var(--d) linear var(--w) infinite; }
 @keyframes noel-fall { to { transform: translate(var(--x), 105vh); } }
 @media (prefers-reduced-motion: reduce) { .noel-snow { display: none; } }
+/* Mode Nouvel An (31 décembre – 2 janvier) : guirlande rose et or, confettis au lieu de la neige, pas de bonnet */
+.nouvelan header.top { border-bottom: 0; }
+.nouvelan header.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px;
+  background: repeating-linear-gradient(135deg, var(--rose) 0 10px, #f2c14e 10px 20px); }
+.confettis i { border-radius: 1px; width: calc(var(--s) * 1.2); height: calc(var(--s) * 2); background: var(--c); opacity: .95; box-shadow: none;
+  animation-name: confetti-fall; }
+@keyframes confetti-fall { to { transform: translate(var(--x), 105vh) rotate(var(--r)); } }
 </style>
 
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -2574,15 +2581,22 @@ for (const [room, el] of [["Futura", "#v-futura"], ["Vivre", "#v-vivre"]]) {
   $(el).innerHTML = ids.map(id => `<li><a class="tag" style="text-decoration:none" href="#${id}">${esc(byId[id].name)}</a></li>`).join("");
 }
 document.querySelectorAll("[data-socials]").forEach(el => el.innerHTML = SOCIALS);
-// Mode Noël : du 1er au 25 décembre, chaque année ; s'éteint tout seul le 26
-if ((d => d.getMonth() === 11 && d.getDate() <= 25)(new Date())) {
-  document.documentElement.classList.add("noel");
-  const band = document.createElement("p"); band.className = "noel-band";
-  band.innerHTML = "🎄 Joyeux Noël et bonnes fêtes à toute la famille des <b>Tigres</b> ! 🐯";
-  $("header.top").after(band);
-  const snow = document.createElement("div"); snow.className = "noel-snow"; snow.setAttribute("aria-hidden", "true");
-  snow.innerHTML = Array.from({ length: 28 }, () => `<i style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(3 + Math.random() * 4).toFixed(1)}px;--d:${(9 + Math.random() * 9).toFixed(1)}s;--w:-${(Math.random() * 18).toFixed(1)}s;--x:${(Math.random() * 60 - 30).toFixed(0)}px"></i>`).join("");
-  document.body.append(snow);
+// Mode Noël : du 1er au 25 décembre ; mode Nouvel An : du 31 décembre au 2 janvier. Chaque année, et ça s'éteint tout seul.
+{
+  const d = new Date(), noel = d.getMonth() === 11 && d.getDate() <= 25;
+  const an = (d.getMonth() === 11 && d.getDate() === 31) || (d.getMonth() === 0 && d.getDate() <= 2);
+  if (noel || an) {
+    const annee = d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear();
+    document.documentElement.classList.add(noel ? "noel" : "nouvelan");
+    const band = document.createElement("p"); band.className = "noel-band";
+    band.innerHTML = noel ? "🎄 Joyeux Noël et bonnes fêtes à toute la famille des <b>Tigres</b> ! 🐯"
+      : `🎆 Bonne année ${annee} à toute la famille des <b>Tigres</b> ! 🐯`;
+    $("header.top").after(band);
+    const fx = document.createElement("div"); fx.className = "noel-snow" + (an ? " confettis" : ""); fx.setAttribute("aria-hidden", "true");
+    const couleurs = ["#e7337d", "#ffffff", "#f2c14e", "#ff8fc0"];
+    fx.innerHTML = Array.from({ length: an ? 36 : 28 }, (_, i) => `<i style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(3 + Math.random() * 4).toFixed(1)}px;--d:${(9 + Math.random() * 9).toFixed(1)}s;--w:-${(Math.random() * 18).toFixed(1)}s;--x:${(Math.random() * 60 - 30).toFixed(0)}px${an ? `;--c:${couleurs[i % 4]};--r:${(Math.random() * 720 - 360).toFixed(0)}deg` : ""}"></i>`).join("");
+    document.body.append(fx);
+  }
 }
 
 /* ----- Page d'une équipe ----- */
