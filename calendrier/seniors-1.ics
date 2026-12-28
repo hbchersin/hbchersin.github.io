@@ -251,4 +251,15 @@ DESCRIPTION:Coupe de France régionale · 3e tour. Allez les Tigres ! Clas
  sement et résultats : https://hbchersin.fr/#championnat-seniors-1
 URL:https://hbchersin.fr/
 END:VEVENT
+BEGIN:VEVENT
+UID:cdf-seniors-32es-de-finale@hbchersin.github.io
+DTSTAMP:20260101T000000Z
+SUMMARY:🤾 Dieppe Union Club Handball – HBC Hersin Seniors
+DTSTART:20270116T200000Z
+DTEND:20270116T220000Z
+LOCATION:Chez Dieppe Union Club Handball
+DESCRIPTION:Coupe de France régionale · 32es de finale. Allez les Tigres
+  ! Classement et résultats : https://hbchersin.fr/#championnat-seniors-1
+URL:https://hbchersin.fr/
+END:VEVENT
 END:VCALENDAR
